@@ -1,0 +1,61 @@
+# ============================================================
+#  FoodFix config
+#  بعد أي تعديل: /foodfix reload
+# ============================================================
+
+settings:
+  # كل كم tick يفحص الإنفنتوري ويصلح الأكل (20 tick = ثانية)
+  fix-interval-ticks: 10
+  # لو false ما يعدل أغراض اللاعبين اللي في الكرييتف
+  apply-to-creative: true
+
+# يطبق على كل شي ينؤكل في اللعبة.
+# أي خيار تشيله (أو تحط # قدامه) يبقى على قيمته الأصلية في ماينكرافت.
+global:
+  enabled: true
+  can-always-eat: true      # ياكل حتى لو الجوع ممتلئ
+  # nutrition: 4            # كم يعبي من الجوع (20 = كامل)
+  # saturation: 6.0         # الـ saturation
+  # consume-seconds: 1.6    # مدة الأكل بالثواني
+  # animation: EAT          # EAT, DRINK, BLOCK, BOW, SPEAR, CROSSBOW, SPYGLASS, TOOT_HORN, BRUSH, NONE
+  # sound: entity.generic.eat
+  # particles: true
+
+# إعدادات خاصة بغرض معين (اسم الـ Material). تغلب على global.
+foods:
+  GOLDEN_APPLE:
+    consume-seconds: 2.5
+    nutrition: 4
+    saturation: 9.6
+    can-always-eat: true
+    effects:
+      - type: regeneration
+        amplifier: 1
+        seconds: 5
+      - type: absorption
+        amplifier: 0
+        seconds: 120
+
+  ENCHANTED_GOLDEN_APPLE:
+    consume-seconds: 2.5
+    nutrition: 4
+    saturation: 9.6
+    can-always-eat: true
+    effects:
+      - type: regeneration
+        amplifier: 1
+        seconds: 20
+      - type: absorption
+        amplifier: 3
+        seconds: 120
+      - type: resistance
+        amplifier: 0
+        seconds: 300
+      - type: fire_resistance
+        amplifier: 0
+        seconds: 300
+
+  # مثال: الحساء المشبوه يعبي الجوع كامل
+  # SUSPICIOUS_STEW:
+  #   nutrition: 20
+  #   saturation: 20

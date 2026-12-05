@@ -1,0 +1,14 @@
+name: FoodFix
+version: '${project.version}'
+main: me.foodfix.FoodFix
+api-version: '1.21'
+description: Full control over food - eat time, hunger, saturation, always-eat, effects.
+commands:
+  foodfix:
+    description: FoodFix admin command
+    usage: /foodfix <reload|info>
+    permission: foodfix.admin
+permissions:
+  foodfix.admin:
+    description: Use /foodfix
+    default: op
